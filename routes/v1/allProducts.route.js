@@ -1,20 +1,11 @@
 
 const express = require("express");
-const  allProductController  = require("../../controllers/allProducts.controller");
+const allProductController = require("../../controllers/allProducts.controller");
 
-const router  = express.Router();
-
-
-// router.get("/", (req, res)=>{
-//     res.send("allProduct data get id  hoise")
-// })
-
-// router.post("/", (req, res)=>{
-//     res.send("allProduct data post hoise")
-// })
+const router = express.Router();
 
 router.route("/")
-/**
+  /**
    * @api {get} /tools All tools
    * @apiDescription Get all the tools
    * @apiPermission admin
@@ -29,8 +20,8 @@ router.route("/")
    * @apiError (Unauthorized 401)  Unauthorized  Only authenticated users can access the data
    * @apiError (Forbidden 403)     Forbidden     Only admins can access the data
    */
-.get(allProductController.getAllProducts)
-/**
+  .get(allProductController.getCategoryProducts)
+  /**
    * @api {post} /tools save a tool
    * @apiDescription post all the tools
    * @apiPermission admin
@@ -45,11 +36,19 @@ router.route("/")
    * @apiError (Unauthorized 401)  Unauthorized  Only authenticated users can access the data
    * @apiError (Forbidden 403)     Forbidden     Only admins can access the data
    */
-.post(allProductController.postAllProducts);
+  .post(allProductController.postAllProducts);
+
+router.get("/populler", allProductController.getPopullerProduct);
+router.get("/searchData", allProductController.getSearchByProducts);
 
 router.route("/:id")
-.get(allProductController.getProductsDetails)
-.patch(allProductController.updateProduct)
-.delete(allProductController.deleteProduct)
+  .get(allProductController.getProductsDetails)
+  .delete(allProductController.deleteProduct);
+//   .patch(allProductController.updateProduct);
 
 module.exports = router;
+
+
+
+
+
